@@ -36,7 +36,7 @@ Resources:
           CustomOriginConfig:
             OriginProtocolPolicy: 'http-only'
         Enabled: true
-        HttpVersion: 'http2'
+        HttpVersion: 'http2and3'
         DefaultRootObject: index.html
         Aliases:
         - !Ref 'DomainName'
@@ -64,6 +64,7 @@ Resources:
         PriceClass: PriceClass_All
         ViewerCertificate:
           AcmCertificateArn: !Ref 'AcmCertificateArn'
+          MinimumProtocolVersion: TLSv1.2_2025
           SslSupportMethod: sni-only
   WebsiteCloudFrontPolicies:
     Type: AWS::CloudFront::ResponseHeadersPolicy
